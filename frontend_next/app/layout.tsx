@@ -1,41 +1,36 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "../src/context/ThemeProvider";
+import { DM_Sans } from "next/font/google";
+import { siteConfig } from "@/config/site";
+import { colorThemeScript, colorThemeVars, DEFAULT_COLOR_THEME } from "@/config/themes";
+import { Providers } from "@/components/providers/theme-provider";
+import { AnimatedBackground } from "@/components/shared/animated-background";
 import "./globals.css";
 
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Jay Kapade — Portfolio",
-  description:
-    "Portfolio of Jay Kapade — Full Stack Web Developer, UI/UX Designer, and 3D Artist.",
-  icons: {
-    icon: "/favicon.ico",
-  },
+  title: siteConfig.title,
+  description: siteConfig.description,
+  icons: { icon: "/favicon.ico" },
 };
 
-const themeScript = `
-(function () {
-  try {
-    var theme = localStorage.getItem("theme");
-    if (theme === "dark" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.setAttribute("data-theme", "light");
-    }
-  } catch (e) {}
-})();
-`;
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The default colour theme is rendered here; next-themes (class) and the colour-theme
+    // script (style vars + data-color) change <html> before paint, so the markup differs there.
+    <html
+      lang="en"
+      className={dmSans.variable}
+      style={colorThemeVars(DEFAULT_COLOR_THEME) as React.CSSProperties}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: colorThemeScript }} />
       </head>
-      <body cz-shortcut-listen="true">
-        <ThemeProvider>{children}</ThemeProvider>
+      {/* Browser extensions (e.g. ColorZilla adds cz-shortcut-listen) inject attributes into <body>. */}
+      <body suppressHydrationWarning>
+        <AnimatedBackground />
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

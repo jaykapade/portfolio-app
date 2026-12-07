@@ -1,41 +1,31 @@
-export const dynamic = "force-dynamic";
-
-import {
-  Navbar,
-  SocialMedia,
-  CustomCursor,
-  ScrollProgress,
-} from "../src/components";
-import {
-  About,
-  Skills,
-  Testimonials,
-  Works,
-  Header,
-  Footer,
-} from "../src/containers";
-
-import "../src/App.scss";
+import { Navbar } from "@/components/layout/navbar";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SocialLinks } from "@/components/layout/social-links";
+import { Cursor } from "@/components/shared/cursor";
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
+import { Hero } from "@/components/sections/hero";
+import { Skills } from "@/components/sections/skills";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Works } from "@/components/sections/works";
 
 export default function Home() {
   return (
-    <div className="app">
-      <CustomCursor />
+    <>
+      <Cursor />
       <ScrollProgress />
       <Navbar />
-      <SocialMedia />
-      <Header />
-      <About />
-      <Works />
-      <Skills />
-      <Testimonials />
-      <Footer />
-      <div className="app__footer-fullwidth">
-        <p className="p-text">
-          @{new Date().getFullYear()} Jay Kapade. All rights reserved.
-        </p>
-        <p className="p-text">Made with ❤️ in India</p>
-      </div>
-    </div>
+      <SocialLinks />
+      <main>
+        <Hero />
+        <About />
+        <Works />
+        <Skills />
+        <Testimonials />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
