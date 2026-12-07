@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Portfolio: website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The Next.js (App Router) site. All content comes from the Sanity Studio in [`../backend_sanity`](../backend_sanity); see the [root README](../README.md) for how the two fit together.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 22.12 or newer
+- pnpm: the version is pinned in `package.json` under `packageManager`. Run `corepack enable` to use it.
 
-### `npm start`
+## Setup
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+cp .env.example .env
+pnpm install
+pnpm dev                 # http://localhost:3000
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Variable                        | Value                                                   |
+| ------------------------------- | ------------------------------------------------------- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | The Sanity project ID (shown on sanity.io/manage)       |
+| `NEXT_PUBLIC_SANITY_DATASET`    | The dataset name, usually `production`                  |
 
-### `npm test`
+Both values end up in the browser bundle; they are not secrets.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+| Command      | What it does                         |
+| ------------ | ------------------------------------ |
+| `pnpm dev`   | Start the dev server on :3000        |
+| `pnpm build` | Production build (used by Netlify)   |
+| `pnpm start` | Serve the production build           |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+app/                   layout.tsx, page.tsx, globals.css: the single page
+src/
+  client.js            Sanity client and urlFor() image URL helper
+  containers/          page sections: Header, About, Works, Skills, Testimonials, Footer
+  components/          Navbar, ThemeToggle, CustomCursor, ScrollProgress, SocialMedia
+  wrapper/             AppWrap / MotionWrap: section layout and scroll animations
+  context/             ThemeProvider (light and dark themes)
+  constants/           local images and icons
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Each section fetches its own Sanity document type in the browser:
 
-### `npm run eject`
+| Section      | Sanity type                 |
+| ------------ | --------------------------- |
+| About        | `abouts`                    |
+| Works        | `works`                     |
+| Skills       | `skills`, `experiences`     |
+| Testimonials | `testimonials`              |
+| Footer form  | creates `contact` documents |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Notes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Images:** use `urlFor(image).width(n).url()` and pick `n` close to the size the image is shown at. The helper already serves WebP or AVIF and never upscales.
+- **Project filters:** the filter buttons in `src/containers/Works/Works.jsx` match a project's `tags` exactly. A new tag needs a new button there, and a project needs that exact tag to appear under the button.
+- **Card height:** project cards show a 3-line description, so all cards line up at the same height. Keep project descriptions to roughly 95–110 characters.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Deployed on Netlify; see [`../netlify.toml`](../netlify.toml).

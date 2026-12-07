@@ -12,7 +12,7 @@ export default defineConfig({
 
   plugins: [
     structureTool(),
-    visionTool(),
+    visionTool({defaultApiVersion: '2026-12-01'}),
   ],
 
   schema: {

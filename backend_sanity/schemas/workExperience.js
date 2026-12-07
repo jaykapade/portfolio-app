@@ -1,21 +1,12 @@
-export default {
-    name:'workExperience',
-    title:'Work Experience',
-    type:'document',
-    fields:[
-           {name:'name',
-               title:'name',
-               type:'string'
-            },
-            {
-                name:'company',
-                title:'Company',
-                type:'string'
-            },
-            {
-                name:'desc',
-                title:'Desc',
-                type:'string'
-            }
-    ]
-}
+import {defineField, defineType} from 'sanity'
+
+export default defineType({
+  name: 'workExperience',
+  title: 'Work Experience',
+  type: 'object',
+  fields: [
+    defineField({name: 'name', title: 'Name', type: 'string'}),
+    defineField({name: 'company', title: 'Company', type: 'string'}),
+    defineField({name: 'desc', title: 'Desc', type: 'string'}),
+  ],
+})

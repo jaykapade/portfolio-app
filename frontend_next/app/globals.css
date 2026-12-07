@@ -1,75 +1,228 @@
-/* Global CSS — imported in app/layout.tsx */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
 
-:root,
-[data-theme="light"] {
-  --font-base: "DM Sans", sans-serif;
+@custom-variant dark (&:is(.dark *));
 
-  --primary-color: #edf2f8;
-  --secondary-color: #313bac;
-  --black-color: #030303;
-  --lightGray-color: #e4e4e4;
-  --gray-color: #6b7688;
-  --brown-color: #46364a;
-  --white-color: #ffffff;
-  --inverse-text: #ffffff;
+/*
+ * Theme tokens (shadcn convention), built from two knobs:
+ *   --h  brand hue (OKLCH degrees)
+ *   --c  chroma scale (1 = vivid, lower = calmer)
+ * Light/dark (.dark) sets lightness. --h/--c are set as inline styles on <html> from
+ * src/config/themes.ts (server-rendered default, then the saved choice) — not defined here.
+ */
+:root {
+  --radius: 0.9rem;
 
-  --card-pink: #fef4f5;
-  --card-blue: #f2f7fb;
-  --skill-bg: #edf2f8;
-  --navbar-bg: rgba(255, 255, 255, 0.25);
-  --navbar-border: rgba(255, 255, 255, 0.18);
-  --badge-bg: rgba(255, 255, 255, 0.8);
-  --dot-color: #cbcbcb;
-  --shadow-sm: rgba(0, 0, 0, 0.1);
-  --shadow-md: rgba(0, 0, 0, 0.2);
-  --tag-border: rgba(0, 0, 0, 0.3);
-  --success-bg: rgb(179, 229, 159);
-  --success-text: darkslategrey;
-  --btn-hover: #2430af;
-  --menu-shadow: rgba(168, 168, 168, 0.15);
+  --background: oklch(0.959 calc(0.01 * var(--c)) calc(var(--h) - 20));
+  --foreground: oklch(0.18 calc(0.02 * var(--c)) var(--h));
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.421 calc(0.178 * var(--c)) var(--h));
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.93 calc(0.02 * var(--c)) calc(var(--h) - 7));
+  --secondary-foreground: oklch(0.3 calc(0.08 * var(--c)) var(--h));
+  --muted: oklch(0.94 calc(0.01 * var(--c)) calc(var(--h) - 12));
+  --muted-foreground: oklch(0.52 calc(0.031 * var(--c)) calc(var(--h) - 12));
+  --accent: oklch(0.92 calc(0.035 * var(--c)) var(--h));
+  --accent-foreground: oklch(0.3 calc(0.12 * var(--c)) var(--h));
+  --accent-2: oklch(0.65 calc(0.22 * var(--c)) calc(var(--h) + 58));
+  --destructive: oklch(0.577 0.245 27.3);
+  --success: oklch(0.6 0.15 150);
+  --border: oklch(0.9 calc(0.01 * var(--c)) calc(var(--h) - 12));
+  --input: oklch(0.88 calc(0.012 * var(--c)) calc(var(--h) - 12));
+  --ring: color-mix(in oklab, var(--primary) 60%, transparent);
+
+  /* Surfaces specific to this site */
+  --surface: oklch(1 0 0);
+  --glass: oklch(1 0 0 / 35%);
+
+  /* Animated background — light: soft pastel washes rather than saturated blobs. */
+  --blob-1: oklch(0.86 calc(0.08 * var(--c)) var(--h));
+  --blob-2: oklch(0.9 calc(0.06 * var(--c)) calc(var(--h) - 28));
+  --blob-3: oklch(0.9 calc(0.06 * var(--c)) calc(var(--h) - 52));
+  --blob-opacity: 0.6;
+  --grid-dot: color-mix(in oklab, var(--primary) 10%, transparent);
 }
 
-[data-theme="dark"] {
-  --primary-color: #0f0f1a;
-  --secondary-color: #6b7cff;
-  --black-color: #f0f0f5;
-  --lightGray-color: #3a3a50;
-  --gray-color: #a0a8b8;
-  --brown-color: #c4b0c8;
-  --white-color: #1e1e30;
-  --inverse-text: #ffffff;
+.dark {
+  --background: oklch(0.174 calc(0.023 * var(--c)) calc(var(--h) - 10));
+  --foreground: oklch(0.957 calc(0.007 * var(--c)) calc(var(--h) - 10));
+  --card: oklch(0.244 calc(0.034 * var(--c)) calc(var(--h) - 10));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.64 calc(0.193 * var(--c)) calc(var(--h) + 2));
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.274 calc(0.035 * var(--c)) calc(var(--h) - 10));
+  --secondary-foreground: oklch(0.9 calc(0.03 * var(--c)) calc(var(--h) + 8));
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.73 calc(0.025 * var(--c)) calc(var(--h) - 8));
+  --accent: oklch(0.32 calc(0.06 * var(--c)) calc(var(--h) + 6));
+  --accent-foreground: oklch(0.92 calc(0.04 * var(--c)) calc(var(--h) + 6));
+  --accent-2: oklch(0.7 calc(0.2 * var(--c)) calc(var(--h) + 58));
+  --destructive: oklch(0.65 0.2 22);
+  --success: oklch(0.72 0.15 150);
+  --border: oklch(0.358 calc(0.038 * var(--c)) calc(var(--h) - 10) / 70%);
+  --input: oklch(0.358 calc(0.038 * var(--c)) calc(var(--h) - 10));
+  --ring: color-mix(in oklab, var(--primary) 60%, transparent);
 
-  --card-pink: #2a2230;
-  --card-blue: #1e2838;
-  --skill-bg: #252538;
-  --navbar-bg: rgba(30, 30, 48, 0.8);
-  --navbar-border: rgba(255, 255, 255, 0.08);
-  --badge-bg: rgba(37, 37, 56, 0.92);
-  --dot-color: #4a4a60;
-  --shadow-sm: rgba(0, 0, 0, 0.45);
-  --shadow-md: rgba(0, 0, 0, 0.65);
-  --tag-border: rgba(255, 255, 255, 0.2);
-  --success-bg: rgb(40, 80, 50);
-  --success-text: #a8e6a0;
-  --btn-hover: #4a58e0;
-  --menu-shadow: rgba(0, 0, 0, 0.4);
+  --surface: oklch(0.21 calc(0.03 * var(--c)) calc(var(--h) - 10));
+  --glass: color-mix(in oklab, var(--card) 70%, transparent);
+
+  --blob-1: oklch(0.5 calc(0.18 * var(--c)) var(--h));
+  --blob-2: oklch(0.45 calc(0.16 * var(--c)) calc(var(--h) - 28));
+  --blob-3: oklch(0.5 calc(0.14 * var(--c)) calc(var(--h) - 42));
+  --blob-opacity: 0.28;
+  --grid-dot: color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 
-html {
-  font-size: 100%;
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-glass: var(--glass);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-wave: wave 2.2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-blob-1: blob-1 22s ease-in-out infinite alternate;
+  --animate-blob-2: blob-2 26s ease-in-out infinite alternate;
+  --animate-blob-3: blob-3 30s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 6s linear infinite;
+
+  @keyframes blob-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(18vw, 12vh) scale(1.15); }
+    100% { transform: translate(6vw, 30vh) scale(0.9); }
+  }
+
+  @keyframes blob-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-20vw, 18vh) scale(0.9); }
+    100% { transform: translate(-8vw, -10vh) scale(1.2); }
+  }
+
+  @keyframes blob-3 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    50% { transform: translate(15vw, -20vh) scale(0.95); }
+    100% { transform: translate(-12vw, -8vh) scale(1.1); }
+  }
+
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+
+  @keyframes wave {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(-14deg); }
+    20% { transform: rotate(14deg); }
+    30% { transform: rotate(-10deg); }
+    40% { transform: rotate(10deg); }
+    50% { transform: rotate(-6deg); }
+    60% { transform: rotate(6deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  scroll-behavior: smooth;
-  scroll-padding: 5rem;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Off-screen entrance animations (slide-ins) must never cause sideways scrolling on mobile. */
+    overflow-x: clip;
+  }
+
+  /*
+   * Scrollbar: thin, theme-coloured thumb on a transparent track.
+   * Standard properties (Chrome 121+, Edge, Firefox) repaint when the theme variables change;
+   * Chrome doesn't repaint ::-webkit-scrollbar on a variable change, so those rules are only
+   * a fallback for browsers without scrollbar-color (Safari) — Chrome ignores them when it's set.
+   */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--primary) 70%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--primary) 70%, transparent) padding-box;
+  }
+
+  /* Only hidden while the custom cursor is actually running (see src/hooks/use-cursor.ts). */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  /* Text fields keep the native I-beam; the follower hides itself there. */
+  html.has-custom-cursor :is(input, textarea, [contenteditable="true"]) {
+    cursor: text !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
-body {
-  background-color: var(--primary-color);
-  color: var(--black-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+/*
+ * Theme switch: the new theme is revealed as a growing circle from the toggle button
+ * (clip-path animated in theme-toggle.tsx). Disable the default cross-fade.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
 }

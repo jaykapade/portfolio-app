@@ -1,6 +1,6 @@
 [build]
   base    = "frontend_next"
-  command = "npm run build"
+  command = "pnpm build"
   publish = ".next"
 
 [[plugins]]
